@@ -1,4 +1,4 @@
-@font-face{font-family:"Manrope Variable";src:url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:"Manrope Variable";src:url("./assets/manrope-latin-wght-normal.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
 :root{color-scheme:dark;--bg:#101011;--white:#f5f4f7;--muted:#a5a0ab;--purple:#b582f5;--line:rgba(255,255,255,.12);--font:"Manrope Variable",Arial,Helvetica,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:36px}

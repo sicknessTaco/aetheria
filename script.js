@@ -1,6 +1,21 @@
-import easterEggGif from './assets/aetheria-secret.gif?url';
-
 'use strict';
+
+// Native asset URLs also work before Vite fingerprints the production build.
+const easterEggGif = new URL('./assets/aetheria-secret.gif', import.meta.url).href;
+const productPhotoFallback = new URL('./assets/phantom-violet.jpeg', import.meta.url).href;
+
+document.querySelectorAll('img[srcset]').forEach(image => {
+  function useOriginalPhoto() {
+    // Try the original once; a failed connection must not cause a retry loop.
+    if (image.dataset.photoFallback) return;
+    image.dataset.photoFallback = 'true';
+    image.removeAttribute('srcset');
+    image.removeAttribute('sizes');
+    image.src = productPhotoFallback;
+  }
+  image.addEventListener('error', useOriginalPhoto);
+  if (image.complete && image.naturalWidth === 0) useOriginalPhoto();
+});
 
 // The page remains readable if the optional animation bundle cannot load.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
