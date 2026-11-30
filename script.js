@@ -3,7 +3,7 @@
 // Native asset URLs also work before Vite fingerprints the production build.
 const easterEggGif = new URL('./assets/aetheria-secret.gif', import.meta.url).href;
 const productPhotoFallback = new URL('./assets/phantom-violet.jpeg', import.meta.url).href;
-
+const port = process.env.PORT || 4000 
 document.querySelectorAll('img[srcset]').forEach(image => {
   function useOriginalPhoto() {
     // Try the original once; a failed connection must not cause a retry loop.
